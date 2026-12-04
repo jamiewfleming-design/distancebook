@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-04 (TEST)",
+ "updated": "23:42",
+ "bets": [
+  {
+   "course": "Exeter",
+   "off": "12:50",
+   "race": "weatherbysshop.co.uk British Stallion Studs EBF 'National Hunt' Novices' Hurdle (GBB Race)",
+   "horse": "Running Happy",
+   "price_frac": "5/6",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  },
+  {
+   "course": "Uttoxeter",
+   "off": "13:00",
+   "race": "QuinnBet Daily Free Bet 'Chasing Excellence' Beginners' Chase (GBB Race)",
+   "horse": "Kalkbrenner",
+   "price_frac": "4/5",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  },
+  {
+   "course": "Uttoxeter",
+   "off": "15:08",
+   "race": "Moorland Contract Group Novices' Handicap Hurdle",
+   "horse": "Titanium Ring",
+   "price_frac": "13/8",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  },
+  {
+   "course": "Newcastle",
+   "off": "14:45",
+   "race": "Midnite It's Actually Pretty Good Handicap",
+   "horse": "Sycamore Gap",
+   "price_frac": "2/1",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  },
+  {
+   "course": "Newcastle",
+   "off": "17:15",
+   "race": "AWC Season 14 Has Begun Handicap (Div 1)",
+   "horse": "Perfect Judgement",
+   "price_frac": "11/10",
+   "terms": "4 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  }
+ ],
+ "message": ""
+}
