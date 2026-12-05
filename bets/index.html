@@ -28,6 +28,10 @@ h2{font:600 18px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02e
 .p{font:600 20px var(--mono);color:var(--value);text-align:right;font-variant-numeric:tabular-nums}
 .d{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12.5px}
 .tag{font:500 11px var(--body);padding:1px 7px;border-radius:999px;background:var(--chip)}
+.l15{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.l15 h2{margin:0 0 2px}.l15 .note{color:var(--warn);font-size:12.5px;margin:0 0 8px}
+.l15 .leg{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:5px 0;border-top:1px solid var(--line)}
+.l15 .leg .p{font-size:16px}
 .empty{padding:36px 0;text-align:center;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;padding:18px 0 28px}
 </style>
@@ -37,6 +41,7 @@ footer{color:var(--muted);font-size:12px;padding:18px 0 28px}
 <main class="wrap">
   <div class="sum" id="sum"></div>
   <div id="list"></div>
+  <div id="l15"></div>
   <footer>Boylesports prices at the 11am snapshot, each-way, BOG. Paper trade. Prices move — check before betting.</footer>
 </main>
 <script>
@@ -46,6 +51,10 @@ fetch('today.json?ts='+Date.now()).then(r=>r.json()).then(d=>{
   const bets=d.bets||[];
   const pts=bets.reduce((a,b)=>a+(b.bet==='ew'?2:1)*b.stake,0);
   document.getElementById('sum').innerHTML=`<span><b>${bets.length}</b> bets</span><span><b>${pts}</b> pts staked</span>`;
+  const L=d.lucky15;
+  if(L&&L.legs&&L.legs.length){document.getElementById('l15').innerHTML=`<section class="l15"><h2>Daily Lucky 15 — for fun</h2>
+    <p class="note">${esc(L.stake)}. ${esc(L.note)}</p>`+L.legs.map(b=>`<div class="leg"><div><span class="t">${esc(b.off)} ${esc(b.course)}</span> <span class="n">${esc(b.horse)}</span></div>
+    <div class="p">${esc(b.price_frac)}</div><div class="d"><span>${esc(b.terms)}</span><span>${esc(b.leg)}</span></div></div>`).join('')+'</section>'}
   if(!bets.length){document.getElementById('list').innerHTML='<div class="empty">'+esc(d.message||'No bets today.')+'</div>';return}
   const by={};bets.forEach(b=>(by[b.course]=by[b.course]||[]).push(b));
   document.getElementById('list').innerHTML=Object.entries(by).map(([c,l])=>`<h2>${esc(c)}</h2><div class="bets">`+
