@@ -1,1 +1,41 @@
-{"date":"","updated":"","bets":[],"message":"No sheet published yet."}
+{
+ "date": "2026-12-05",
+ "updated": "11:03",
+ "bets": [
+  {
+   "course": "Aintree",
+   "off": "14:40",
+   "race": "William Hill Grand Sefton Handicap Chase (National Course) (GBB Race)",
+   "horse": "Southoftheborder (IRE)",
+   "price_frac": "14/1",
+   "terms": "4 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": "watch: overnight steamer"
+  },
+  {
+   "course": "Sandown",
+   "off": "15:00",
+   "race": "Betfair Backs Opinions Handicap Hurdle (GBB Race)",
+   "horse": "Just A Glance (GB)",
+   "price_frac": "11/1",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  },
+  {
+   "course": "Chepstow",
+   "off": "13:50",
+   "race": "Coral Welsh Grand National Trial Handicap Chase (GBB Race)",
+   "horse": "Newton Tornado (FR)",
+   "price_frac": "5/2",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 1.0,
+   "tag": ""
+  }
+ ],
+ "lucky15": null,
+ "message": ""
+}
