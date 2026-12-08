@@ -251,8 +251,21 @@ function raceDist(race){
   const t=MT.tables[key]; let b=0; while(b<t.edges.length&&idx>t.edges[b]) b++;
   const sm=MT.small&&(race.code==='Hurdle'||race.code==='Chase')&&(nRan===2||nRan===3)? MT.small[race.code+'|'+nRan] : null;
   if(sm){ const w=MT.small_weight??.5, d={}; for(const [i,p] of t.dist[b]) d[i]=(1-w)*p; for(const [i,p] of sm) d[i]=(d[i]||0)+w*p;   // 2-3 runners: blend with the field-size table
-    let mean=0; for(const i in d) mean+=i*step*d[i]; return {d, mean, settled:false, band:b+1, small:true}; }
-  const d={}; for(const [i,p] of t.dist[b]) d[i]=p; return {d, mean:t.mean[b], settled:false, band:b+1};
+    return {...scaleDist(d, key, cap), settled:false, band:b+1, small:true}; }
+  const d={}; for(const [i,p] of t.dist[b]) d[i]=p; return {...scaleDist(d, key, cap), settled:false, band:b+1};
+}
+function scaleDist(d, key, cap){    // recency stretch per code (MT.scale, 26 Nov 2026); mass split between neighbouring steps, capped
+  const s=(MT.scale&&MT.scale[key])||1, step=MT.step, K=Math.round(cap/step), o={}; let mean=0;
+  for(const i in d){ const x=Math.min(K, i*s), f=Math.floor(x), w=x-f, p=d[i];
+    o[f]=(o[f]||0)+p*(1-w); if(w>0) o[Math.min(K,f+1)]=(o[Math.min(K,f+1)]||0)+p*w; mean+=x*step*p; }
+  return {d:o, mean};
+}
+function widenTotal(tot, k, jumps){ // races on one card are mildly linked (MT.rho): widen the unsettled spread by sqrt(1+(k-1)rho)
+  const rho=MT.rho?(jumps?MT.rho.jumps:MT.rho.flat):0; if(!rho||k<2) return tot;
+  const s=Math.sqrt(1+(k-1)*rho); let mu=0; for(let i=0;i<tot.length;i++) mu+=i*tot[i];
+  const o=new Float64Array(Math.ceil(mu+s*(tot.length-mu))+2);
+  for(let i=0;i<tot.length;i++){ if(!tot[i]) continue; const x=Math.max(0,mu+s*(i-mu)), f=Math.floor(x), w=x-f; o[f]+=tot[i]*(1-w); o[f+1]+=tot[i]*w; }
+  return o;
 }
 function meetingDist(dists){       // full distribution of the meeting total, in MT.step units
   const N=dists.reduce((a,x)=>a+Math.max(...Object.keys(x.d).map(Number)),0)+1; let tot=new Float64Array(N); tot[0]=1;
@@ -270,7 +283,7 @@ function fairLines(tot){            // lines that split the meeting into thirds:
 }
 function renderMeeting(){
   const rs=DATA.races.filter(r=>r.course===state.course);
-  const ds=rs.map(r=>({r,...raceDist(r)})), tot=meetingDist(ds), [fa,fb]=fairLines(tot);
+  const ds=rs.map(r=>({r,...raceDist(r)})), tot=widenTotal(meetingDist(ds), ds.filter(x=>!x.settled).length, rs.some(r=>r.code==='Hurdle'||r.code==='Chase'||r.meeting_only)), [fa,fb]=fairLines(tot);
   const mt=state.mt[state.course]||(state.mt[state.course]={price:'7/4'});
   const lo=mt.lo!=null&&mt.lo!==''?+mt.lo:Math.round(fa*2)/2, hi=mt.hi!=null&&mt.hi!==''?+mt.hi:Math.round(fb*2)/2, off=parsePrice(mt.price)||2.75;
   const [pu,pm,po]=bandProbs(tot,lo,hi), exp=ds.reduce((a,x)=>a+x.mean,0), settled=ds.filter(x=>x.settled).length;
