@@ -195,6 +195,7 @@ function render(){
   const lab={Chase:'Chase',Hurdle:'Hurdle',Turf:'Flat',AW:'AW'};
   $('#races').innerHTML=races.map(r=>`<button class="chip race-chip" aria-pressed="${r.race_id===state.race}" data-r="${r.race_id}">${esc(r.time)}<small>${lab[r.code]||r.code}${r.hcap?' hcap':''} · ${r.ran}</small></button>`).join('')
     + (MT?`<button class="chip race-chip" aria-pressed="${state.race==='MEET'}" data-r="MEET">Meeting<small>total distance</small></button>`:'');
+  if(!races.length) state.race='MEET';
   if(state.race==='MEET'){ renderMeeting(); return; }
   const race=DATA.races.find(r=>r.race_id===state.race);
   if(!race){$('#main').innerHTML='<div class="empty">No GB jumps races today.</div>';return}
@@ -243,19 +244,19 @@ function raceDist(race){
   const live=state.live[race.race_id], cap=(race.code==='Turf'||race.code==='AW')?12:30, step=MT.step;
   if(live&&live.result!=null){ const m=Math.min(live.result,cap); const d={}; d[Math.round(m/step)]=1; return {d, mean:m, settled:true}; }
   let key=race.code, idx, nRan=0;
-  if(race.meeting_only){ key='Bumper';
+  if(race.meeting_only){ key=race.mo_key||'Bumper'; const BB=race.mo_base||MT.bumper_base;
     const pr=race.runners.map(r=>{ const L=live&&live.byName[norm(r.name)]; return L&&L.nr?null:((L&&L.cur)||r.morning) }).filter(Boolean);
-    const sh=powerShares(pr); idx=0;
-    for(const k in MT.bumper_base){ const b=MT.bumper_base[k]; sh.forEach(p=>{ const q=Math.min(.98,Math.max(.002,p)), x=Math.log(q/(1-q)); idx+=sig(b.icpt+b.x*x+b.x2*x*x+b.x3*x*x*x) }) }
+    const sh=powerShares(pr); idx=0; nRan=pr.length;
+    for(const k in BB){ const b=BB[k]; sh.forEach(p=>{ const q=Math.min(.98,Math.max(.002,p)), x=Math.log(q/(1-q)); idx+=sig(b.icpt+b.x*x+b.x2*x*x+b.x3*x*x*x) }) }
   } else { const c=compute(race); nRan=c.ran; idx=0; c.rows.filter(r=>!r.nr&&r.p).forEach(r=>{ for(const k of race.th) idx+=r.p[k] }); }
   const t=MT.tables[key]; let b=0; while(b<t.edges.length&&idx>t.edges[b]) b++;
   const sm=MT.small&&(race.code==='Hurdle'||race.code==='Chase')&&(nRan===2||nRan===3)? MT.small[race.code+'|'+nRan] : null;
   if(sm){ const w=MT.small_weight??.5, d={}; for(const [i,p] of t.dist[b]) d[i]=(1-w)*p; for(const [i,p] of sm) d[i]=(d[i]||0)+w*p;   // 2-3 runners: blend with the field-size table
-    return {...scaleDist(d, key, cap), settled:false, band:b+1, small:true}; }
-  const d={}; for(const [i,p] of t.dist[b]) d[i]=p; return {...scaleDist(d, key, cap), settled:false, band:b+1};
+    return {...scaleDist(d, key, cap, race.mo_scale), settled:false, band:b+1, small:true}; }
+  const d={}; for(const [i,p] of t.dist[b]) d[i]=p; return {...scaleDist(d, key, cap, race.mo_scale), settled:false, band:b+1};
 }
-function scaleDist(d, key, cap){    // recency stretch per code (MT.scale, 26 Nov 2026); mass split between neighbouring steps, capped
-  const s=(MT.scale&&MT.scale[key])||1, step=MT.step, K=Math.round(cap/step), o={}; let mean=0;
+function scaleDist(d, key, cap, extra){    // recency stretch per code (MT.scale, 26 Nov 2026); mass split between neighbouring steps, capped
+  const s=((MT.scale&&MT.scale[key])||1)*(extra||1), step=MT.step, K=Math.round(cap/step), o={}; let mean=0;
   for(const i in d){ const x=Math.min(K, i*s), f=Math.floor(x), w=x-f, p=d[i];
     o[f]=(o[f]||0)+p*(1-w); if(w>0) o[Math.min(K,f+1)]=(o[Math.min(K,f+1)]||0)+p*w; mean+=x*step*p; }
   return {d:o, mean};
