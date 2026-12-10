@@ -1,52 +1,7 @@
 {
- "date": "2026-12-09",
- "updated": "11:04",
- "bets": [
-  {
-   "course": "Leicester",
-   "off": "15:15",
-   "race": "Weatherbys Stallion Book Open NH Flat Race (GBB Race)",
-   "horse": "Mon Missel",
-   "price_frac": "6/4",
-   "terms": "win only",
-   "bet": "win",
-   "stake": 1.0,
-   "tag": ""
-  },
-  {
-   "course": "Hexham",
-   "off": "12:31",
-   "race": "Paxtons Now Stocking Stihl Equipment Maiden Hurdle (GBB Race)",
-   "horse": "Aughafatten (IRE)",
-   "price_frac": "11/2",
-   "terms": "3 places, 1/5",
-   "bet": "ew",
-   "stake": 1.0,
-   "tag": "watch: overnight steamer"
-  },
-  {
-   "course": "Hexham",
-   "off": "14:06",
-   "race": "Tant Pis Handicap Chase",
-   "horse": "Got Grey (FR)",
-   "price_frac": "16/1",
-   "terms": "3 places, 1/5",
-   "bet": "ew",
-   "stake": 1.0,
-   "tag": ""
-  },
-  {
-   "course": "Hexham",
-   "off": "12:01",
-   "race": "Seasons Greetings From Hexham Bookmakers Mares' Novices' Hurdle (GBB Race)",
-   "horse": "Myfriendcooper (IRE)",
-   "price_frac": "11/2",
-   "terms": "3 places, 1/5",
-   "bet": "ew",
-   "stake": 1.0,
-   "tag": ""
-  }
- ],
+ "date": "2026-12-10",
+ "updated": "11:07",
+ "bets": [],
  "lucky15": null,
- "message": ""
+ "message": "No bets today."
 }
