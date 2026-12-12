@@ -39,6 +39,25 @@
    "horse_id": "1146342",
    "value": 1.083,
    "tag": ""
+  },
+  {
+   "course": "Fairyhouse",
+   "off": "14:47",
+   "race": "William Hill Challenge Series Handicap Hurdle (0-100) (Div 2)",
+   "horse": "Renard De Noir (IRE)",
+   "price_frac": "50/1",
+   "book": "William Hill",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 0.33,
+   "stake_level": 1.0,
+   "price": 51.0,
+   "places": 3,
+   "frac": 0.2,
+   "race_id": "953221",
+   "horse_id": "1125685",
+   "value": 1.073,
+   "tag": "on the 10:06 sheet; kept at 50/1 (11:00 value 1.043)"
   }
  ],
  "lucky15": null,
