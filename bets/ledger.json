@@ -1,6 +1,84 @@
 {
  "start": "2026-12-10",
- "bets": [],
- "days": [],
- "updated": "2026-12-11 11:00"
+ "bets": [
+  {
+   "date": "2026-12-11",
+   "course": "Bangor-on-Dee",
+   "off": "14:45",
+   "horse": "Eddie My Eagle (IRE)",
+   "book": "William Hill",
+   "price": 5.5,
+   "bet": "ew",
+   "stake": 1.13,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 4,
+   "sp": "10/3",
+   "staked": 2.26,
+   "staked_level": 2.0,
+   "pnl": -2.26,
+   "pnl_bog": -2.26,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
+  },
+  {
+   "date": "2026-12-11",
+   "course": "Bangor-on-Dee",
+   "off": "15:20",
+   "horse": "Grandads Gift",
+   "book": "William Hill",
+   "price": 34.0,
+   "bet": "ew",
+   "stake": 0.37,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 3,
+   "sp": "16/1",
+   "staked": 0.74,
+   "staked_level": 2.0,
+   "pnl": 2.072,
+   "pnl_bog": 2.072,
+   "pnl_level": 5.6000000000000005,
+   "pnl_level_bog": 5.6000000000000005
+  },
+  {
+   "date": "2026-12-11",
+   "course": "Cheltenham",
+   "off": "15:35",
+   "horse": "Moon Rocket (IRE)",
+   "book": "William Hill",
+   "price": 21.0,
+   "bet": "ew",
+   "stake": 0.91,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 10,
+   "sp": "16/1",
+   "staked": 1.82,
+   "staked_level": 2.0,
+   "pnl": -1.82,
+   "pnl_bog": -1.82,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-11",
+   "staked": 4.82,
+   "pnl": -2.008,
+   "pnl_bog": -2.008,
+   "staked_level": 6.0,
+   "pnl_level": 1.6,
+   "pnl_level_bog": 1.6,
+   "bets": 3,
+   "cum_staked": 4.82,
+   "cum_pnl": -2.008,
+   "cum_pnl_bog": -2.008,
+   "cum_staked_level": 6.0,
+   "cum_pnl_level": 1.6,
+   "cum_pnl_level_bog": 1.6
+  }
+ ],
+ "updated": "2026-12-12 10:02"
 }
