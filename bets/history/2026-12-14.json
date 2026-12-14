@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-14",
+ "updated": "11:05",
+ "bets": [
+  {
+   "course": "Plumpton",
+   "off": "14:00",
+   "race": "Lisdowney Brickwork R Venn Memorial Handicap Chase",
+   "horse": "Bongo Man (GB)",
+   "price_frac": "33/1",
+   "book": "Boylesports",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "price": 34.0,
+   "places": 3,
+   "frac": 0.2,
+   "race_id": "953235",
+   "horse_id": "1131580",
+   "value": 1.116,
+   "tag": ""
+  }
+ ],
+ "lucky15": null,
+ "message": ""
+}
