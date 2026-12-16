@@ -140,6 +140,26 @@
    "pnl_bog": -0.5,
    "pnl_level": -2.0,
    "pnl_level_bog": -2.0
+  },
+  {
+   "date": "2026-12-14",
+   "course": "Plumpton",
+   "off": "14:00",
+   "horse": "Bongo Man (GB)",
+   "book": "Boylesports",
+   "price": 34.0,
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 6,
+   "sp": "40/1",
+   "staked": 1.5,
+   "staked_level": 2.0,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
   }
  ],
  "days": [
@@ -174,7 +194,23 @@
    "cum_staked_level": 10.0,
    "cum_pnl_level": 2.2,
    "cum_pnl_level_bog": 2.2
+  },
+  {
+   "date": "2026-12-14",
+   "staked": 1.5,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "staked_level": 2.0,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0,
+   "bets": 1,
+   "cum_staked": 8.0,
+   "cum_pnl": -3.8,
+   "cum_pnl_bog": -3.8,
+   "cum_staked_level": 12.0,
+   "cum_pnl_level": 0.2,
+   "cum_pnl_level_bog": 0.2
   }
  ],
- "updated": "2026-12-14 09:57"
+ "updated": "2026-12-16 08:04"
 }
