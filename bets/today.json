@@ -39,25 +39,6 @@
    "horse_id": "1247018",
    "value": 1.133,
    "tag": ""
-  },
-  {
-   "course": "Ayr",
-   "off": "15:32",
-   "race": "Racing TV Is The Home Of Live Racing Open NH Flat Race (GBB Race)",
-   "horse": "Youre A Wizard",
-   "price_frac": "18/1",
-   "book": "William Hill",
-   "terms": "3 places, 1/5",
-   "bet": "ew",
-   "stake": 1.0,
-   "stake_level": 1.0,
-   "price": 19.0,
-   "places": 3,
-   "frac": 0.2,
-   "race_id": "953594",
-   "horse_id": "1247020",
-   "value": 1.13,
-   "tag": "on the 09:25 sheet; dropped off the 11:00 sheet, kept tracked at 18/1"
   }
  ],
  "lucky15": null,
