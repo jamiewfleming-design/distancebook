@@ -336,6 +336,39 @@ fetch('today.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ DATA=j;
   $('#meta').innerHTML=`${esc(j.date)}<br>built ${esc(j.built||'')}`;
   if(!j.races.length){ $('#main').innerHTML='<div class="empty">No GB jumps races in today\'s file.</div>'; return; }
   render(); go(); }).catch(e=>{ $('#main').innerHTML='<div class="empty">Could not load today\'s card file ('+esc(e.message)+').</div>'; });
+
+// Race-by-race distributions (16 Dec 2026): each race's spread from its own runner chances at every threshold
+(function(){ if(typeof raceDist!=='function') return; const _rd=raceDist;
+  function rbrS(race, live){
+    const cal=(MT.rbr.cal||{});
+    if(race.meeting_only){ if(race.mo_base||race.mo_scale||!MT.rbr.codes.Bumper||!MT.bumper_base) return null;
+      const pr=race.runners.map(r=>{ const L=live&&live.byName[norm(r.name)]; return L&&L.nr?null:((L&&L.cur)||r.morning) }).filter(Boolean);
+      if(pr.length<2) return null; const sh=powerShares(pr), R=MT.rbr.codes.Bumper;
+      const S=R.th.map(k=>{ const b=MT.bumper_base[String(k)]; let s=0; sh.forEach(p=>{ const q=Math.min(.98,Math.max(.002,p)), x=Math.log(q/(1-q)); s+=sig(b.icpt+b.x*x+b.x2*x*x+b.x3*x*x*x) }); return s*((cal.Bumper||{})[String(k)]||1) });
+      return {key:'Bumper', S, cap:R.cap, ran:pr.length}; }
+    const R=MT.rbr.codes[race.code]; if(!R) return null; const c=compute(race);
+    const S=R.th.map(k=>{ let s=0; c.rows.filter(r=>!r.nr&&r.p).forEach(r=>{ s+=(+r.p[String(k)]||0) }); return s*((cal[race.code]||{})[String(k)]||1) });
+    return {key:race.code, S, cap:R.cap, ran:c.ran}; }
+  raceDist=function(race){ const o=_rd(race); if(!o||o.settled||!MT.rbr) return o;
+    let z=null; try{ z=rbrS(race, state.live[race.race_id]) }catch(e){ z=null } if(!z) return o;
+    const R=MT.rbr.codes[z.key], n=z.S.length; let S=z.S.map(v=>Math.min(.999,Math.max(1e-4,v))); for(let j=1;j<n;j++) S[j]=Math.min(S[j],S[j-1]);
+    let m=[1-S[0]]; for(let j=1;j<n;j++) m.push(S[j-1]-S[j]); m.push(S[n-1]); m=m.map(v=>Math.max(v,.01)); const tm=m.reduce((a,b)=>a+b,0); m=m.map(v=>v/tm);
+    let t=0; while(t<R.tail_edges.length&&S[n-1]>R.tail_edges[t]) t++;
+    let d={}; R.within.forEach((sh,j)=>sh.forEach(([i,p])=>{ d[i]=(d[i]||0)+m[j]*p })); R.tail[t].forEach(([i,p])=>{ d[i]=(d[i]||0)+m[n]*p });
+    const sm=MT.small&&(race.code==='Hurdle'||race.code==='Chase')&&(z.ran===2||z.ran===3)? MT.small[race.code+'|'+z.ran] : null;
+    if(sm){ const w=MT.small_weight??.5; for(const i in d) d[i]*=(1-w); for(const [i,p] of sm) d[i]=(d[i]||0)+w*p; }
+    const s=(MT.scale&&MT.scale[z.key])||1, K=Math.round(z.cap/MT.step), out={}; let mean=0;
+    for(const i in d){ const x=Math.min(K,i*s), f=Math.floor(x), w=x-f, p=d[i]; out[f]=(out[f]||0)+p*(1-w); if(w>0) out[Math.min(K,f+1)]=(out[Math.min(K,f+1)]||0)+p*w; mean+=x*MT.step*p; }
+    return {...o, d:out, mean, rbr:true}; };
+})();
+// AW course stretch (16 Dec 2026): MT.course_scale.AW[course] stretches each unsettled AW race's distribution
+(function(){ if(typeof raceDist!=='function') return; const _rd=raceDist;
+  raceDist=function(race){ const o=_rd(race); const cs=(MT&&MT.course_scale&&MT.course_scale.AW&&race.code==='AW')?MT.course_scale.AW[race.course]:null;
+    if(!o||o.settled||!cs||cs===1) return o;
+    const step=MT.step, K=Math.round(12/step), d={}; let mean=0;
+    for(const i in o.d){ const x=Math.min(K,i*cs), f=Math.floor(x), w=x-f, p=o.d[i]; d[f]=(d[f]||0)+p*(1-w); if(w>0) d[Math.min(K,f+1)]=(d[Math.min(K,f+1)]||0)+p*w; mean+=x*step*p; }
+    return {...o, d, mean, course_scale:cs}; };
+})();
 </script>
 </body>
 </html>
