@@ -160,6 +160,46 @@
    "pnl_bog": -1.5,
    "pnl_level": -2.0,
    "pnl_level_bog": -2.0
+  },
+  {
+   "date": "2026-12-16",
+   "course": "Ayr",
+   "off": "13:17",
+   "horse": "Carcaci Castle (IRE)",
+   "book": "William Hill",
+   "price": 17.0,
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 4,
+   "sp": "10/1",
+   "staked": 1.5,
+   "staked_level": 2.0,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
+  },
+  {
+   "date": "2026-12-16",
+   "course": "Ayr",
+   "off": "15:32",
+   "horse": "Sea Loch",
+   "book": "Boylesports",
+   "price": 17.0,
+   "bet": "ew",
+   "stake": 1.0,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": 2,
+   "sp": "40/1",
+   "staked": 2.0,
+   "staked_level": 2.0,
+   "pnl": 2.2,
+   "pnl_bog": 7.0,
+   "pnl_level": 2.2,
+   "pnl_level_bog": 7.0
   }
  ],
  "days": [
@@ -210,7 +250,23 @@
    "cum_staked_level": 12.0,
    "cum_pnl_level": 0.2,
    "cum_pnl_level_bog": 0.2
+  },
+  {
+   "date": "2026-12-16",
+   "staked": 3.5,
+   "pnl": 0.7,
+   "pnl_bog": 5.5,
+   "staked_level": 4.0,
+   "pnl_level": 0.2,
+   "pnl_level_bog": 5.0,
+   "bets": 2,
+   "cum_staked": 11.5,
+   "cum_pnl": -3.1,
+   "cum_pnl_bog": 1.7,
+   "cum_staked_level": 16.0,
+   "cum_pnl_level": 0.4,
+   "cum_pnl_level_bog": 5.2
   }
  ],
- "updated": "2026-12-16 08:04"
+ "updated": "2026-12-17 08:30"
 }
