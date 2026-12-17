@@ -57,7 +57,8 @@
    "race_id": "953812",
    "horse_id": "1094961",
    "value": 1.135,
-   "tag": ""
+   "tag": "; Rule 4: Kingcormac NR (5/2) = 35p in the \u00a3 deducted from winnings",
+   "r4": 0.35
   },
   {
    "course": "Ffos Las",
