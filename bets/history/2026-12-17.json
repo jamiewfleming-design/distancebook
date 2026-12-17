@@ -19,7 +19,7 @@
    "race_id": "953570",
    "horse_id": "1150282",
    "value": 1.102,
-   "tag": ""
+   "tag": "12:50 pane prices, 11:00 price unchanged"
   },
   {
    "course": "Catterick",
@@ -38,7 +38,7 @@
    "race_id": "953805",
    "horse_id": "1240167",
    "value": 1.054,
-   "tag": ""
+   "tag": "11:00 Hill price reconstructed from irishracing movements (not observed)"
   },
   {
    "course": "Exeter",
@@ -76,7 +76,7 @@
    "race_id": "953835",
    "horse_id": "1218880",
    "value": 1.067,
-   "tag": ""
+   "tag": "12:50 pane prices, 11:00 price unchanged"
   }
  ],
  "lucky15": null,
