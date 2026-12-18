@@ -280,6 +280,48 @@
    "pnl_bog": -0.17499999999999977,
    "pnl_level": -0.09999999999999987,
    "pnl_level_bog": -0.09999999999999987
+  },
+  {
+   "date": "2026-12-18",
+   "course": "Uttoxeter",
+   "off": "13:35",
+   "horse": "Saxon Cross (IRE)",
+   "book": "Boylesports",
+   "price": 7.5,
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": null,
+   "sp": null,
+   "staked": 1.5,
+   "staked_level": 2.0,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0,
+   "note": "settled by hand from Jamie: Saxon Cross lost, Prairie Diamond placed (position/SP not recorded)"
+  },
+  {
+   "date": "2026-12-18",
+   "course": "Ascot",
+   "off": "14:55",
+   "horse": "Prairie Diamond (IRE)",
+   "book": "William Hill",
+   "price": 23.0,
+   "bet": "ew",
+   "stake": 0.5,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": null,
+   "sp": null,
+   "staked": 1.0,
+   "staked_level": 2.0,
+   "pnl": 1.7000000000000002,
+   "pnl_bog": 1.7000000000000002,
+   "pnl_level": 3.4000000000000004,
+   "pnl_level_bog": 3.4000000000000004,
+   "note": "settled by hand from Jamie: Saxon Cross lost, Prairie Diamond placed (position/SP not recorded)"
   }
  ],
  "days": [
@@ -362,7 +404,23 @@
    "cum_staked_level": 24.0,
    "cum_pnl_level": -5.7,
    "cum_pnl_level_bog": -0.9
+  },
+  {
+   "date": "2026-12-18",
+   "staked": 2.5,
+   "pnl": 0.2,
+   "pnl_bog": 0.2,
+   "staked_level": 4.0,
+   "pnl_level": 1.4,
+   "pnl_level_bog": 1.4,
+   "bets": 2,
+   "cum_staked": 22.0,
+   "cum_pnl": -7.575,
+   "cum_pnl_bog": -2.775,
+   "cum_staked_level": 28.0,
+   "cum_pnl_level": -4.3,
+   "cum_pnl_level_bog": 0.5
   }
  ],
- "updated": "2026-12-18 08:30"
+ "updated": "2026-12-18 15:05"
 }
