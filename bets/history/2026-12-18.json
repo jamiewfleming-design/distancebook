@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-18",
+ "updated": "11:23",
+ "bets": [
+  {
+   "course": "Ascot",
+   "off": "14:55",
+   "race": "Give The Gift Of Ascot Membership Handicap Hurdle",
+   "horse": "Prairie Diamond (IRE)",
+   "price_frac": "22/1",
+   "book": "William Hill",
+   "terms": "5 places, 1/5",
+   "bet": "ew",
+   "stake": 0.5,
+   "stake_level": 1.0,
+   "price": 23.0,
+   "places": 5,
+   "frac": 0.2,
+   "race_id": "954116",
+   "horse_id": "1091544",
+   "value": 1.08,
+   "tag": ""
+  },
+  {
+   "course": "Uttoxeter",
+   "off": "13:35",
+   "race": "SFD Group Brown Gold Handicap Hurdle",
+   "horse": "Saxon Cross (IRE)",
+   "price_frac": "13/2",
+   "book": "Boylesports",
+   "terms": "4 places, 1/5",
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "price": 7.5,
+   "places": 4,
+   "frac": 0.2,
+   "race_id": "954511",
+   "horse_id": "1191070",
+   "value": 1.062,
+   "tag": ""
+  }
+ ],
+ "lucky15": null,
+ "message": ""
+}
