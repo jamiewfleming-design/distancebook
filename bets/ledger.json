@@ -293,14 +293,13 @@
    "stake_level": 1.0,
    "status": "settled",
    "pos": null,
-   "sp": null,
+   "sp": "17/2",
    "staked": 1.5,
    "staked_level": 2.0,
    "pnl": -1.5,
    "pnl_bog": -1.5,
    "pnl_level": -2.0,
-   "pnl_level_bog": -2.0,
-   "note": "settled by hand from Jamie: Saxon Cross lost, Prairie Diamond placed (position/SP not recorded)"
+   "pnl_level_bog": -2.0
   },
   {
    "date": "2026-12-18",
@@ -313,15 +312,14 @@
    "stake": 0.5,
    "stake_level": 1.0,
    "status": "settled",
-   "pos": null,
-   "sp": null,
+   "pos": 5,
+   "sp": "22/1",
    "staked": 1.0,
    "staked_level": 2.0,
    "pnl": 1.7000000000000002,
    "pnl_bog": 1.7000000000000002,
    "pnl_level": 3.4000000000000004,
-   "pnl_level_bog": 3.4000000000000004,
-   "note": "settled by hand from Jamie: Saxon Cross lost, Prairie Diamond placed (position/SP not recorded)"
+   "pnl_level_bog": 3.4000000000000004
   }
  ],
  "days": [
@@ -422,5 +420,5 @@
    "cum_pnl_level_bog": 0.5
   }
  ],
- "updated": "2026-12-18 15:05"
+ "updated": "2026-12-19 08:32"
 }
