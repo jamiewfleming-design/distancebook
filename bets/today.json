@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "10:21",
+ "updated": "11:02",
  "bets": [
   {
    "course": "Musselburgh",
@@ -19,7 +19,7 @@
    "race_id": "954381",
    "horse_id": "1120542",
    "value": 1.081,
-   "tag": "early run: prices pulled 10:25, not 11:00; drift vs 10:00 snapshot only (no overnight)"
+   "tag": "11:00 prices (pulled 11:00:45); drift vs 10:00 snapshot only (no overnight snapshot)"
   }
  ],
  "lucky15": null,
