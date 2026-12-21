@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Distance Book · Meetings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One page: every meeting's three-way total, shop lines/prices typed in, recommended singles and multiples underneath */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#15201b; --muted:#5d6b64; --line:#d9ddd6;
+  --turf:#1f6b46; --turf-ink:#ffffff; --chip:#e6ebe6; --value:#0f7a3f; --value-bg:#dff3e6; --warn:#a4501b; --warn-bg:#fbe8dc;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1512; --surface:#18211c; --ink:#e8eee9; --muted:#97a69e; --line:#2a352f;
+  --turf:#2f8f5f; --turf-ink:#ffffff; --chip:#223029; --value:#5fd391; --value-bg:#163524; --warn:#f0a070; --warn-bg:#3a2316; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+header.top{background:var(--turf);color:var(--turf-ink)}
+header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px}
+h1{font:700 26px/1 var(--display);letter-spacing:.02em;margin:0;text-transform:uppercase}
+h2{font:600 21px/1.1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.01em}
+h3{font:600 17px/1.1 var(--display);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+.meta{font:12px var(--mono);opacity:.85;text-align:right}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:8px;font-size:13px;color:var(--muted)}
+.bar label{display:flex;align-items:center;gap:5px}
+.btn{border:0;background:var(--turf);color:var(--turf-ink);font:600 14px var(--body);padding:8px 13px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,tr[data-band]:focus-visible{outline:3px solid var(--value);outline-offset:2px}
+input{padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:600 14px var(--mono);width:62px}
+input.w{width:54px}
+.status.err{color:var(--warn)}
+.grid{display:grid;gap:10px;padding-block:12px}
+.m{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.m.off{opacity:.92}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12.5px}
+.ins{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.ins .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+th{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td.big{font:600 15px var(--mono)}
+tr[data-band]{cursor:pointer}
+tr.val td{background:var(--value-bg);color:var(--value)}
+tr.pick td:first-child::before{content:"✓ ";font-weight:700}
+tr.pick td{font-weight:600}
+tr.dropped td{text-decoration:line-through;opacity:.6}
+.note{font-size:12px;color:var(--muted);margin:0}
+.leg{display:inline-block;font:500 12px var(--body);padding:2px 8px;border-radius:999px;background:var(--chip);margin:1px 2px 1px 0}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:28px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.kpi div{background:var(--chip);border-radius:8px;padding:6px 8px}
+.kpi b{display:block;font:600 18px var(--mono)}
+.kpi span{font-size:11px;color:var(--muted)}
+.pos{color:var(--value)} .neg{color:var(--warn)}
+.empty{padding:30px 0;color:var(--muted);text-align:center}
+footer{color:var(--muted);font-size:12px;padding-block:4px 24px}
+@media (max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))} th,td{font-size:13px;padding:5px 4px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Distance Book</h1><div class="meta" id="meta">loading…</div></div></header>
+<div class="bar"><div class="wrap">
+  <button class="btn" id="refresh">Refresh prices</button>
+  <label>Default price <input id="defpr" value="7/4"></label>
+  <label>Min edge <input id="minev" class="w" inputmode="decimal" value="5">%</label>
+  <label>Max legs <input id="maxk" class="w" inputmode="numeric" value="4"></label>
+  <label><input type="checkbox" id="singles" style="width:auto" checked> singles too</label>
+  <span id="status" class="status"></span>
+</div></div>
+<main class="wrap">
+  <div class="grid" id="meetings"><div class="empty">Loading today's meetings…</div></div>
+  <h2>Recommended bets</h2>
+  <div class="rec" id="rec"><p class="note">Type in the shop's lines for a meeting to price it.</p></div>
+</main>
+<footer class="wrap">
+  Each meeting's chances come from the same race-by-race model as the main Distance Book page (it is loaded from that page, so model updates carry over), with live Sporting Life prices for every race and official distances for races already run. Caps: 12L flat, 30L jumps. A total exactly on a line counts in the middle band.
+  Type the shop's two lines and its three prices; until you do, a meeting is not priced. The page picks the band with the best expected value in each meeting as a leg, if it clears the minimum edge. Tap a band to pick it yourself; tap a picked band again to leave that meeting out; tap again to go back to automatic.
+  Multiples use the best legs by edge, up to the max legs, and every double, treble and bigger combination of them. Meetings are treated as independent. Stakes (points) follow the daily bets rule, edge ÷ √price, scaled so a +10% single at 7/4 is 0.3pt, capped at 1pt. The model's band chances have not been checked against the shop's own lines (we hold almost no history of them), so treat stakes as a guide.
+  Once a meeting's first race has been run it is no longer picked automatically. Lines and prices you type are kept on this device for the day.
+</footer>
+<script>
+/* The model (compute, raceDist, meetingDist, widenTotal, fairLines, bandProbs, getLive, parsePrice, fmtFrac …) is the main page's own script,
+   loaded from ../index.html with its startup cut out, so every model patch applied there applies here too. */
+const ST={ prices:{}, loaded:false };
+const UI_KEY=()=> 'dbm:'+(DATA&&DATA.date);
+function el(s){return document.querySelector(s)}
+function escH(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveUI(){ try{ localStorage.setItem(UI_KEY(), JSON.stringify({m:ST.m, opt:ST.opt})) }catch(_){} }
+function loadUI(){ try{ const j=JSON.parse(localStorage.getItem(UI_KEY())||'null'); if(j){ ST.m=j.m||{}; ST.opt=Object.assign(ST.opt,j.opt||{}); } }catch(_){} }
+ST.m={}; ST.opt={defpr:'7/4', minev:'5', maxk:'4', singles:true};
+
+async function boot(){
+  const nc={cache:'no-store'};
+  const [html, tj, mt]=await Promise.all([
+    fetch('../index.html',nc).then(r=>{ if(!r.ok) throw new Error('main page HTTP '+r.status); return r.text() }),
+    fetch('../today.json',nc).then(r=>{ if(!r.ok) throw new Error('card HTTP '+r.status); return r.json() }),
+    fetch('../meeting_tables.json',nc).then(r=>{ if(!r.ok) throw new Error('tables HTTP '+r.status); return r.json() })]);
+  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+  let core=scripts[scripts.length-1]||'';
+  const a=core.indexOf("document.addEventListener('click'");
+  if(a<0||core.indexOf('function raceDist')<0) throw new Error('could not find the model in the main page');
+  let b=core.indexOf("\n(function(){", a); if(b<0) b=core.length;
+  core=core.slice(0,a)+core.slice(b);
+  const s=document.createElement('script'); s.textContent=core+'\n;window.__dbcore=true;'; document.body.appendChild(s);
+  if(!window.__dbcore) throw new Error('the model script failed to load');
+  DATA=tj; MT=mt;
+  el('#meta').innerHTML=`${escH(tj.date)}<br>built ${escH(tj.built||'')}`;
+  loadUI(); syncOpts(); ST.loaded=true; draw(); refreshAll();
+  setInterval(()=>{ if(!document.hidden) refreshAll() },120000);
+}
+function syncOpts(){ el('#defpr').value=ST.opt.defpr; el('#minev').value=ST.opt.minev; el('#maxk').value=ST.opt.maxk; el('#singles').checked=!!ST.opt.singles; }
+
+async function refreshAll(){
+  const st=el('#status'); st.textContent='updating prices…'; st.className='status';
+  const rs=DATA.races.slice(); let ok=0, bad=0, i=0;
+  async function worker(){ while(i<rs.length){ const r=rs[i++]; try{ state.live[r.race_id]=await getLive(r); ok++ }catch(_){ bad++ } } }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  st.textContent= bad&&!ok ? 'Could not reach Sporting Life; using morning prices' : `Prices ${t}${bad?` (${bad} races on morning prices)`:''}`;
+  st.className='status'+(bad&&!ok?' err':'');
+  draw();
+}
+
+function courses(){ return [...new Set(DATA.races.map(r=>r.course))]; }
+function meeting(course){
+  const rs=DATA.races.filter(r=>r.course===course);
+  const ds=rs.map(r=>({r,...raceDist(r)}));
+  const jumps=rs.some(r=>r.code==='Hurdle'||r.code==='Chase'||r.meeting_only);
+  const tot=widenTotal(meetingDist(ds), ds.filter(x=>!x.settled).length, jumps);
+  const [fa,fb]=fairLines(tot);
+  let mean=0; for(let i=0;i<tot.length;i++) mean+=i*MT.step*tot[i];
+  const codes=[...new Set(rs.map(r=>({Chase:'jumps',Hurdle:'jumps','NH Flat':'jumps',Turf:'flat',AW:'AW'})[r.code]||r.code))];
+  return {course, rs, ds, tot, fa, fb, mean, settled:ds.filter(x=>x.settled).length, codes,
+    first:rs.map(r=>r.time).sort()[0], last:rs.map(r=>r.time).sort().slice(-1)[0]};
+}
+const BANDS=[['u','Under'],['m','Between'],['o','Over']];
+function priced(M){
+  const u=ST.m[M.course]||{}; const lo=parseFloat(u.lo), hi=parseFloat(u.hi);
+  if(!isFinite(lo)||!isFinite(hi)||hi<lo) return null;
+  const P=bandProbs(M.tot, lo, hi), defp=parsePrice(ST.opt.defpr)||2.75;
+  const bands=BANDS.map(([k,lab],j)=>{ const dec=parsePrice(u[k])||defp, p=P[j]; return {k, lab, p, dec, frac:u[k]||ST.opt.defpr, ev:p*dec-1}; });
+  return {lo, hi, bands};
+}
+function legFor(M, pr){
+  const u=ST.m[M.course]||{}, minev=(parseFloat(ST.opt.minev)||0)/100;
+  if(u.pick==='none') return null;
+  let b=null;
+  if(M.settled&&!(u.pick&&u.pick!=='auto')) return null;   // under way: the shop has closed the market, so no automatic leg
+  if(u.pick&&u.pick!=='auto') b=pr.bands.find(x=>x.k===u.pick);
+  else { b=[...pr.bands].sort((x,y)=>y.ev-x.ev)[0]; if(!(b.ev>=minev)) b=null; }
+  if(!b) return null;
+  const name=b.k==='u'?`Under ${pr.lo}`:b.k==='o'?`Over ${pr.hi}`:`${pr.lo}–${pr.hi}`;
+  return {course:M.course, band:b.k, name, p:b.p, dec:b.dec, ev:b.ev, frac:b.frac, manual:!!(u.pick&&u.pick!=='auto')};
+}
+const f2=v=>(+(+v).toFixed(2)).toString();
+const pct=(v,d=0)=>(v>=0?'+':'')+(v*100).toFixed(d)+'%';
+function draw(){
+  if(!ST.loaded) return;
+  const Ms=courses().map(meeting); ST.Ms=Ms;
+  const box=el('#meetings');
+  if(!Ms.length){ box.innerHTML='<div class="empty">No meetings in today\'s file.</div>'; el('#rec').innerHTML=''; return; }
+  const focus=document.activeElement&&document.activeElement.id;
+  box.innerHTML=Ms.map(M=>{
+    const u=ST.m[M.course]||{}, pr=priced(M), leg=pr?legFor(M,pr):null;
+    const head=`<div class="mh"><h2>${escH(M.course)}</h2><div class="facts"><span>${M.rs.length} races, ${escH(M.first)}–${escH(M.last)}</span><span>${escH(M.codes.join(' + '))}</span>${M.settled?`<span class="neg">under way, ${M.settled} of ${M.rs.length} run</span>`:''}</div></div>
+      <div class="facts"><span>Our fair lines <b>${f2(M.fa)}</b> and <b>${f2(M.fb)}</b></span><span>expected total ${M.mean.toFixed(1)}L</span></div>`;
+    const id=k=>`in-${encodeURIComponent(M.course)}-${k}`;
+    const ins=`<div class="ins"><span>Shop lines</span><div class="row"><input id="${id('lo')}" data-c="${escH(M.course)}" data-k="lo" inputmode="decimal" placeholder="${f2(Math.round(M.fa*2)/2)}" value="${escH(u.lo??'')}"> and <input id="${id('hi')}" data-c="${escH(M.course)}" data-k="hi" inputmode="decimal" placeholder="${f2(Math.round(M.fb*2)/2)}" value="${escH(u.hi??'')}"></div>
+      <span>Prices</span><div class="row">under <input id="${id('u')}" data-c="${escH(M.course)}" data-k="u" class="w" placeholder="${escH(ST.opt.defpr)}" value="${escH(u.u??'')}"> between <input id="${id('m')}" data-c="${escH(M.course)}" data-k="m" class="w" placeholder="${escH(ST.opt.defpr)}" value="${escH(u.m??'')}"> over <input id="${id('o')}" data-c="${escH(M.course)}" data-k="o" class="w" placeholder="${escH(ST.opt.defpr)}" value="${escH(u.o??'')}"></div></div>`;
+    let tbl='';
+    if(pr){
+      tbl=`<table><thead><tr><th>Band</th><th>Chance</th><th>Fair</th><th>Price</th><th>EV</th></tr></thead><tbody>`+pr.bands.map(b=>{
+        const lab=b.k==='u'?`Under ${f2(pr.lo)}`:b.k==='o'?`Over ${f2(pr.hi)}`:`${f2(pr.lo)} to ${f2(pr.hi)}`;
+        const cls=[b.ev>0?'val':'', leg&&leg.band===b.k?'pick':'', u.pick==='none'?'dropped':''].join(' ');
+        return `<tr class="${cls}" data-band="${b.k}" data-c="${escH(M.course)}" tabindex="0"><td>${lab}</td><td class="big">${(b.p*100).toFixed(1)}%</td><td>${b.p>0.002?fmtFrac(1/b.p):'–'}</td><td>${escH(b.frac)}</td><td>${pct(b.ev)}</td></tr>`; }).join('')+`</tbody></table>
+        <p class="note">${u.pick==='none'?'Left out of the bets (tap a band to bring it back).':leg?`Leg: <b>${escH(leg.name)}</b> at ${escH(leg.frac)}, ${pct(leg.ev)}${leg.manual?' (your pick)':''}.`:M.settled?'Under way, so not used as a leg (tap a band to use it anyway).':`No band clears the ${escH(ST.opt.minev)}% minimum edge.`}</p>`;
+    } else tbl=`<p class="note">Type the shop's two lines to price this meeting.</p>`;
+    return `<section class="m">${head}${ins}${tbl}</section>`; }).join('');
+  if(focus&&el('#'+CSS.escape(focus))){ const f=el('#'+CSS.escape(focus)); f.focus(); try{ const n=f.value.length; f.setSelectionRange(n,n) }catch(_){} }
+  drawRec(Ms);
+}
+function combos(arr,k){ const out=[]; (function go(s,c){ if(c.length===k){out.push(c.slice());return} for(let i=s;i<arr.length;i++){c.push(arr[i]);go(i+1,c);c.pop()} })(0,[]); return out; }
+const REF=0.10/Math.sqrt(2.75);
+function stakeFor(ev,dec){ if(!(ev>0)) return 0; return Math.min(1, Math.max(.05, Math.round(0.3*ev/Math.sqrt(dec)/REF*20)/20)); }
+function decToFrac(dec){ const f=dec-1; if(f>=10) return Math.round(f)+'/1'; return fmtFrac(dec); }
+function drawRec(Ms){
+  const box=el('#rec');
+  const legs=Ms.map(M=>{ const pr=priced(M); return pr?legFor(M,pr):null }).filter(Boolean).sort((a,b)=>b.ev-a.ev);
+  const maxk=Math.max(1,Math.min(8,parseInt(ST.opt.maxk)||4));
+  const use=legs.slice(0,maxk);
+  const nPriced=Ms.filter(M=>priced(M)).length;
+  if(!use.length){ box.innerHTML=`<p class="note">${nPriced?`None of the ${nPriced} priced meeting${nPriced>1?'s':''} has a band clearing the minimum edge. No bet.`:'Type in the shop\'s lines for a meeting to price it.'}</p>`; return; }
+  const bets=[];
+  for(let k=(ST.opt.singles?1:2);k<=use.length;k++) for(const c of combos(use,k)){
+    const dec=c.reduce((a,l)=>a*l.dec,1), p=c.reduce((a,l)=>a*l.p,1), ev=p*dec-1;
+    bets.push({legs:c, k, dec, p, ev, stake:stakeFor(ev,dec)}); }
+  const live=bets.filter(b=>b.stake>0);
+  // exact profit spread over every win/lose pattern of the legs (legs independent)
+  const n=use.length; let eP=0, pLose=0, pAll=0, stakeTot=live.reduce((a,b)=>a+b.stake,0), best=-1e9;
+  for(let mask=0;mask<(1<<n);mask++){ let pr=1; for(let i=0;i<n;i++) pr*= (mask>>i&1)? use[i].p : 1-use[i].p;
+    let ret=0; for(const b of live){ if(b.legs.every(l=>mask>>use.indexOf(l)&1)) ret+=b.stake*b.dec; }
+    const prof=ret-stakeTot; eP+=pr*prof; if(prof<-1e-9) pLose+=pr; if(ret===0) pAll+=pr; best=Math.max(best,prof); }
+  const kname={1:'Single',2:'Double',3:'Treble',4:'Four-fold',5:'Five-fold',6:'Six-fold',7:'Seven-fold',8:'Eight-fold'};
+  const extra=legs.length>use.length?`<p class="note">${legs.length-use.length} more meeting${legs.length-use.length>1?'s':''} with an edge left out by the max legs setting: ${legs.slice(maxk).map(l=>escH(l.course)).join(', ')}.</p>`:'';
+  box.innerHTML=`<p class="note">Legs, best edge first:</p><div>${use.map(l=>`<span class="leg"><b>${escH(l.course)}</b> ${escH(l.name)} @ ${escH(l.frac)} · ${(l.p*100).toFixed(0)}% · ${pct(l.ev)}</span>`).join('')}</div>${extra}
+    <div class="kpi"><div><b>${stakeTot.toFixed(2)}</b><span>pts staked, ${live.length} bets</span></div><div><b class="${eP>=0?'pos':'neg'}">${eP>=0?'+':''}${eP.toFixed(2)}</b><span>expected profit (pts)</span></div>
+      <div><b>${((1-pLose)*100).toFixed(0)}%</b><span>chance of a profit</span></div><div><b>${(pAll*100).toFixed(0)}%</b><span>chance every bet loses</span></div></div>
+    <p class="note">Best case +${best.toFixed(2)}pts if every leg lands; worst case −${stakeTot.toFixed(2)}pts.</p>
+    <table><thead><tr><th>Bet</th><th>Price</th><th>Chance</th><th>EV</th><th>Stake</th></tr></thead><tbody>
+    ${live.sort((a,b)=>(a.k-b.k)||(b.ev-a.ev)).map(b=>`<tr class="${b.ev>0?'val':''}"><td><b>${kname[b.k]||b.k+'-fold'}</b><br><small>${b.legs.map(l=>escH(l.course+' '+l.name)).join(' + ')}</small></td><td>${decToFrac(b.dec)}</td><td>${(b.p*100).toFixed(b.p<.1?1:0)}%</td><td>${pct(b.ev)}</td><td class="big">${b.stake.toFixed(2)}</td></tr>`).join('')}
+    </tbody></table>`;
+}
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.c&&t.dataset.k){ const m=ST.m[t.dataset.c]||(ST.m[t.dataset.c]={}); m[t.dataset.k]=t.value; saveUI(); clearTimeout(ST.t); ST.t=setTimeout(draw,350); return; }
+  if(['defpr','minev','maxk'].includes(t.id)){ ST.opt[t.id]=t.value; saveUI(); clearTimeout(ST.t); ST.t=setTimeout(draw,350); }
+  if(t.id==='singles'){ ST.opt.singles=t.checked; saveUI(); draw(); }
+});
+document.addEventListener('change',e=>{ if(e.target.id==='singles'){ ST.opt.singles=e.target.checked; saveUI(); draw(); } });
+function tapBand(tr){
+  const c=tr.dataset.c, k=tr.dataset.band, m=ST.m[c]||(ST.m[c]={});
+  const M=ST.Ms.find(x=>x.course===c), pr=priced(M), cur=legFor(M,pr);
+  if(m.pick==='none') m.pick=k;                 // left out -> pick this band
+  else if(cur&&cur.band===k) m.pick= m.pick&&m.pick!=='auto' ? 'auto' : 'none';   // tap the picked band: auto pick -> leave out; own pick -> back to auto
+  else m.pick=k;                                // pick another band
+  saveUI(); draw();
+}
+document.addEventListener('click',e=>{ const tr=e.target.closest('tr[data-band]'); if(tr) tapBand(tr); });
+document.addEventListener('keydown',e=>{ const tr=e.target.closest&&e.target.closest('tr[data-band]'); if(tr&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); tapBand(tr); } });
+el('#refresh').addEventListener('click',()=>refreshAll());
+boot().catch(e=>{ el('#meetings').innerHTML='<div class="empty">Could not load the meetings ('+escH(e.message)+').</div>'; });
+</script>
+</body>
+</html>
