@@ -19,9 +19,9 @@
    "race_id": "952076",
    "horse_id": "1056633",
    "value": 1.119,
-   "tag": "tracking only: 11:00 price from irishracing full price history (same source as backtests); 08:00 history price used as overnight"
+   "tag": "approximate; tracking only: 11:00 price from irishracing full price history (same source as backtests); 08:00 history price used as overnight"
   }
  ],
  "lucky15": null,
- "message": "Tracking only, not placed. Rebuilt 21 Dec from irishracing price history at 11:00 (replaces an earlier reconstruction that used corrupted prices)."
+ "message": "APPROXIMATE: re-scored after the event, with two sire inputs missing. Tracking only, not placed. Rebuilt 21 Dec from irishracing price history at 11:00 (replaces an earlier reconstruction that used corrupted prices)."
 }
