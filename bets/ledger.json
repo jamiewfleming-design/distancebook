@@ -340,6 +340,26 @@
    "pnl_bog": 2.2,
    "pnl_level": 2.2,
    "pnl_level_bog": 2.2
+  },
+  {
+   "date": "2026-12-21",
+   "course": "Musselburgh",
+   "off": "12:40",
+   "horse": "Fairly Fulling (IRE)",
+   "book": "William Hill",
+   "price": 7.5,
+   "bet": "ew",
+   "stake": 1.0,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": null,
+   "sp": "7/1",
+   "staked": 2.0,
+   "staked_level": 2.0,
+   "pnl": -2.0,
+   "pnl_bog": -2.0,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
   }
  ],
  "days": [
@@ -454,7 +474,23 @@
    "cum_staked_level": 30.0,
    "cum_pnl_level": -2.1,
    "cum_pnl_level_bog": 2.7
+  },
+  {
+   "date": "2026-12-21",
+   "staked": 2.0,
+   "pnl": -2.0,
+   "pnl_bog": -2.0,
+   "staked_level": 2.0,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0,
+   "bets": 1,
+   "cum_staked": 26.0,
+   "cum_pnl": -7.375,
+   "cum_pnl_bog": -2.575,
+   "cum_staked_level": 32.0,
+   "cum_pnl_level": -4.1,
+   "cum_pnl_level_bog": 0.7
   }
  ],
- "updated": "2026-12-21 12:56"
+ "updated": "2026-12-22 08:30"
 }
