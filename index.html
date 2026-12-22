@@ -374,6 +374,19 @@ fetch('today.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ DATA=j;
         if(T>0){ for(const i in d){ if(+i>=edges[0]){ const b=bandOf(+i); d[i]=bm[b]>0? d[i]*T*tgt[b]/bm[b] : d[i] } }
           for(let b=0;b<5;b++) if(!(bm[b]>0)&&tgt[b]>0){ const lo=b===4?K:edges[b], hi=b===4?K+1:(b===3?K:edges[b+1]); for(let i=lo;i<hi;i++) d[i]=(d[i]||0)+T*tgt[b]/(hi-lo) } }
       } }catch(e){} }
+    /*lhtailflat*/const lf_=MT.rbr.lh_tail_flat; if(lf_&&(race.code==='Turf'||race.code==='AW')){ try{
+      const pr=compute(race).rows.filter(r=>!r.nr&&r.cur).map(r=>+r.cur), fp=pr.length?Math.min(...pr):0;
+      if(fp>1.001){ const gs=String(race.going||'').toLowerCase(), soft=(gs.startsWith('soft')||gs.startsWith('heavy')||gs.startsWith('yield')||gs.startsWith('very soft'))?1:0;
+        const nm=String(race.name||'').toLowerCase(), two=/2yo|2-y-o|juvenile|nursery|two.year/.test(nm)?1:0, hc=/handicap|nursery/.test(nm)?1:0;
+        const yr=((+String((typeof DATA!=='undefined'&&DATA.date)||new Date().toISOString()).slice(0,4))-2015)/10, lf=Math.log(Math.max(fp,1.02)-1), rn=Math.min(z.ran,14)-8, aw=race.code==='AW'?1:0;
+        const x={c:1,lfav:lf,ran:rn,aw,soft,yr,two,hcap:hc,lfav_ran:lf*rn,aw_lfav:aw*lf,hc_lfav:hc*lf};
+        let cond=[1]; [6,8,10,12].forEach(b=>{ const cf=lf_.coef[String(b)]; let s=0; for(const k in cf) s+=cf[k]*(x[k]||0); cond.push(cond[cond.length-1]*sig(s)) });
+        const tgt=[cond[0]-cond[1],cond[1]-cond[2],cond[2]-cond[3],cond[3]-cond[4],cond[4]], st=MT.step, K=Math.round(z.cap/st);
+        const edges=[5,6,8,10,12].map(v=>Math.round(v/st)); const bandOf=i=>i>=K?4:(i>=edges[3]?3:(i>=edges[2]?2:(i>=edges[1]?1:0)));
+        let T=0; const bm=[0,0,0,0,0]; for(const i in d){ if(+i>=edges[0]){ T+=d[i]; bm[bandOf(+i)]+=d[i] } }
+        if(T>0){ for(const i in d){ if(+i>=edges[0]){ const b=bandOf(+i); d[i]=bm[b]>0? d[i]*T*tgt[b]/bm[b] : d[i] } }
+          for(let b=0;b<5;b++) if(!(bm[b]>0)&&tgt[b]>0){ const lo=b===4?K:edges[b], hi=b===4?K+1:(b===3?K:edges[b+1]); for(let i=lo;i<hi;i++) d[i]=(d[i]||0)+T*tgt[b]/(hi-lo) } }
+      } }catch(e){} }
     const sm=MT.small&&(race.code==='Hurdle'||race.code==='Chase')&&(z.ran===2||z.ran===3)? MT.small[race.code+'|'+z.ran] : null;
     if(sm){ const w=MT.small_weight??.5; for(const i in d) d[i]*=(1-w); for(const [i,p] of sm) d[i]=(d[i]||0)+w*p; }
     const s=((MT.scale&&MT.scale[z.key])||1)*(/*class1chase*/((MT.rbr.class_scale||{})[race.code+'|'+String(race.class)])||1), K=Math.round(z.cap/MT.step), out={}; let mean=0;
