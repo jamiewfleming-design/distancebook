@@ -75,6 +75,7 @@ footer{color:var(--muted);font-size:12px;padding-block:4px 24px}
   <label>Min edge <input id="minev" class="w" inputmode="decimal" value="5">%</label>
   <label>Max legs <input id="maxk" class="w" inputmode="numeric" value="4"></label>
   <label><input type="checkbox" id="singles" style="width:auto" checked> singles too</label>
+  <button class="btn ghost" id="export">Export record</button>
   <span id="status" class="status"></span>
 </div></div>
 <main class="wrap">
@@ -187,7 +188,7 @@ function draw(){
     } else tbl=`<p class="note">Type the shop's two lines to price this meeting.</p>`;
     return `<section class="m">${head}${ins}${tbl}</section>`; }).join('');
   if(focus&&el('#'+CSS.escape(focus))){ const f=el('#'+CSS.escape(focus)); f.focus(); try{ const n=f.value.length; f.setSelectionRange(n,n) }catch(_){} }
-  drawRec(Ms);
+  drawRec(Ms); recResults(Ms); recBadge();
 }
 function combos(arr,k){ const out=[]; (function go(s,c){ if(c.length===k){out.push(c.slice());return} for(let i=s;i<arr.length;i++){c.push(arr[i]);go(i+1,c);c.pop()} })(0,[]); return out; }
 const REF=0.10/Math.sqrt(2.75);
@@ -220,6 +221,37 @@ function drawRec(Ms){
     ${live.sort((a,b)=>(a.k-b.k)||(b.ev-a.ev)).map(b=>`<tr class="${b.ev>0?'val':''}"><td><b>${kname[b.k]||b.k+'-fold'}</b><br><small>${b.legs.map(l=>escH(l.course+' '+l.name)).join(' + ')}</small></td><td>${decToFrac(b.dec)}</td><td>${(b.p*100).toFixed(b.p<.1?1:0)}%</td><td>${pct(b.ev)}</td><td class="big">${b.stake.toFixed(2)}</td></tr>`).join('')}
     </tbody></table>`;
 }
+// ---------- record of the shop's lines (kept on this device for every day; exported as a file into the project)
+const REC_KEY='dbm-record';
+function recLoad(){ try{ return JSON.parse(localStorage.getItem(REC_KEY)||'null')||{v:1,days:{}} }catch(_){ return {v:1,days:{}} } }
+function recSave(R){ try{ localStorage.setItem(REC_KEY, JSON.stringify(R)) }catch(_){} }
+function recDay(R){ return R.days[DATA.date]||(R.days[DATA.date]={card_built:DATA.built||null, meetings:{}}); }
+function snapshot(course){        // one entry each time the shop's lines, prices or the pick change: what the shop offered and what we made of it then
+  const M=(ST.Ms||[]).find(x=>x.course===course); if(!M) return; const pr=priced(M); if(!pr) return;
+  const u=ST.m[course]||{}, leg=legFor(M,pr), R=recLoad(), D=recDay(R), rec=D.meetings[course]||(D.meetings[course]={entries:[]});
+  const e={t:new Date().toISOString(), lo:pr.lo, hi:pr.hi, price:{u:pr.bands[0].frac, m:pr.bands[1].frac, o:pr.bands[2].frac},
+    dec:pr.bands.map(b=>+b.dec.toFixed(3)), our_p:pr.bands.map(b=>+b.p.toFixed(4)), our_fair_lines:[+M.fa.toFixed(2), +M.fb.toFixed(2)],
+    our_mean:+M.mean.toFixed(2), races:M.rs.length, run:M.settled, live_prices:Object.keys(state.live).length>0,
+    pick:u.pick||'auto', leg:leg?leg.band:null};
+  const last=rec.entries[rec.entries.length-1], same=last&&['lo','hi','pick'].every(k=>last[k]===e[k])&&JSON.stringify(last.price)===JSON.stringify(e.price);
+  if(same) return; rec.entries.push(e); recSave(R); recBadge(); }
+function recResults(Ms){           // once every race at a meeting has an official distance, store the actual total
+  const R=recLoad(), D=R.days[DATA.date]; if(!D) return; let ch=false;
+  for(const M of Ms){ const rec=D.meetings[M.course]; if(!rec||rec.actual!=null||M.settled!==M.rs.length||!M.rs.length) continue;
+    rec.actual=+M.ds.reduce((a,x)=>a+x.mean,0).toFixed(2); ch=true; }
+  if(ch) recSave(R); }
+function recBadge(){ const R=recLoad(); let n=0; for(const d in R.days) n+=Object.keys(R.days[d].meetings).length; el('#export').textContent=n?`Export record (${n})`:'Export record'; }
+async function recExport(){
+  const R=recLoad(); let n=0; for(const d in R.days) n+=Object.keys(R.days[d].meetings).length;
+  if(!n){ el('#status').textContent='Nothing recorded yet: type a meeting\'s lines first.'; return; }
+  const out={...R, exported:new Date().toISOString(), note:'Distance Book shop lines: per day and meeting, each change of the shop\'s lines/prices with our band chances at that moment (bands: under, between, over; a total on a line counts as between). actual = official meeting total once every race was run (caps 12L flat, 30L jumps).'};
+  const name='distancebook-shop-lines-'+DATA.date+'.json', blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
+  try{ const f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:name}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove()},2000);
+}
+el('#export').addEventListener('click',()=>recExport());
+document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.dataset.c&&t.dataset.k){ const m=ST.m[t.dataset.c]||(ST.m[t.dataset.c]={}); m[t.dataset.k]=t.value; draw(); snapshot(t.dataset.c); } });
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.c&&t.dataset.k){ const m=ST.m[t.dataset.c]||(ST.m[t.dataset.c]={}); m[t.dataset.k]=t.value; saveUI(); clearTimeout(ST.t); ST.t=setTimeout(draw,350); return; }
@@ -233,7 +265,7 @@ function tapBand(tr){
   if(m.pick==='none') m.pick=k;                 // left out -> pick this band
   else if(cur&&cur.band===k) m.pick= m.pick&&m.pick!=='auto' ? 'auto' : 'none';   // tap the picked band: auto pick -> leave out; own pick -> back to auto
   else m.pick=k;                                // pick another band
-  saveUI(); draw();
+  saveUI(); draw(); snapshot(c);
 }
 document.addEventListener('click',e=>{ const tr=e.target.closest('tr[data-band]'); if(tr) tapBand(tr); });
 document.addEventListener('keydown',e=>{ const tr=e.target.closest&&e.target.closest('tr[data-band]'); if(tr&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); tapBand(tr); } });
