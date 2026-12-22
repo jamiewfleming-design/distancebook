@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-22",
+ "updated": "11:03",
+ "bets": [
+  {
+   "course": "Sedgefield",
+   "off": "13:45",
+   "race": "Winning Connections Conference Hire Handicap Hurdle",
+   "horse": "Snapaudaciaheros (IRE)",
+   "price_frac": "9/1",
+   "book": "Boylesports",
+   "terms": "3 places, 1/5",
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "price": 10.0,
+   "places": 3,
+   "frac": 0.2,
+   "race_id": "954525",
+   "horse_id": "1144133",
+   "value": 1.071,
+   "tag": "11:00 prices (pulled 11:00:48)"
+  }
+ ],
+ "lucky15": null,
+ "message": ""
+}
