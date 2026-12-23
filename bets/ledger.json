@@ -360,6 +360,26 @@
    "pnl_bog": -2.0,
    "pnl_level": -2.0,
    "pnl_level_bog": -2.0
+  },
+  {
+   "date": "2026-12-22",
+   "course": "Sedgefield",
+   "off": "13:45",
+   "horse": "Snapaudaciaheros (IRE)",
+   "book": "Boylesports",
+   "price": 10.0,
+   "bet": "ew",
+   "stake": 0.75,
+   "stake_level": 1.0,
+   "status": "settled",
+   "pos": null,
+   "sp": "17/2",
+   "staked": 1.5,
+   "staked_level": 2.0,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0
   }
  ],
  "days": [
@@ -490,7 +510,23 @@
    "cum_staked_level": 32.0,
    "cum_pnl_level": -4.1,
    "cum_pnl_level_bog": 0.7
+  },
+  {
+   "date": "2026-12-22",
+   "staked": 1.5,
+   "pnl": -1.5,
+   "pnl_bog": -1.5,
+   "staked_level": 2.0,
+   "pnl_level": -2.0,
+   "pnl_level_bog": -2.0,
+   "bets": 1,
+   "cum_staked": 27.5,
+   "cum_pnl": -8.875,
+   "cum_pnl_bog": -4.075,
+   "cum_staked_level": 34.0,
+   "cum_pnl_level": -6.1,
+   "cum_pnl_level_bog": -1.3
   }
  ],
- "updated": "2026-12-22 08:30"
+ "updated": "2026-12-23 08:31"
 }
